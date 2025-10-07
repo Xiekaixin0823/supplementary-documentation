@@ -1,0 +1,30 @@
+from ovito.data import *
+from ovito.io import import_file, export_file
+from ovito.modifiers import DislocationAnalysisModifier
+
+def modify(frame, data,X):
+         
+        Timestep = frame
+        steps = (Timestep)/10000
+        print("step: %s" % steps)
+     
+        #赋值位错线长度到total_line_length
+        total_line_length = data.attributes['DislocationAnalysis.total_line_length']
+
+        #盒子体积
+        cell_volum=data.attributes['DislocationAnalysis.total_cell_volumn']
+
+        #位错密度计算
+        dislocation_density=total_line_length /cell_volumn
+
+        #打印位错线长度及位错密度
+        print ("dislocation_length: %f" % total_line_length)
+        print("Dislocation density: %f" % dislocation_density)
+
+        #输出dump步数及对应的位错密度到当前文件夹下dislocation_density.txt文件
+        f1 = open('C:/Users/刘雪鹏/Desktop/dislocation.txt','a+')
+        f1.write(str(steps))
+        f1.write("  ")
+        f1.write(str(dislocation_density))
+        f1.write('\n')
+        f1.close()
